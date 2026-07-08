@@ -14,7 +14,7 @@ const sendTokenCookie = (res, userId) => {
 
   res.cookie(cookieName, token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: isProd ? 'none' : 'lax',
     secure: isProd,
     maxAge: 24 * 60 * 60 * 1000 // 1 day
   });
@@ -146,7 +146,7 @@ export const logout = async (req, res) => {
 
     res.clearCookie(cookieName, {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: isProd ? 'none' : 'lax',
       secure: isProd
     });
 
