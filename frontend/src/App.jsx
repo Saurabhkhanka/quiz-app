@@ -5,14 +5,7 @@ import Results from './components/Results';
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import { Brain } from 'lucide-react';
-
-const getHost = () => {
-  const hostname = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-  return hostname;
-};
-
-const API_BASE = `http://${getHost()}:5009/api/quiz`;
-const AUTH_BASE = `http://${getHost()}:5009/api/auth`;
+import { API_BASE, AUTH_BASE } from './config';
 
 function App() {
   const [screen, setScreen] = useState('home'); // 'dashboard' | 'home' | 'quiz' | 'results'

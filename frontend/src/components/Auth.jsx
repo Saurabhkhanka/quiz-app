@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Brain } from 'lucide-react';
+import { AUTH_BASE as API_BASE } from '../config';
 
 function Auth({ onAuthSuccess }) {
   const [isLogin, setIsLogin] = useState(true);
@@ -8,11 +9,6 @@ function Auth({ onAuthSuccess }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-
-  const getHost = () => {
-    return typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-  };
-  const API_BASE = `http://${getHost()}:5009/api/auth`;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
