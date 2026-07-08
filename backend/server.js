@@ -82,7 +82,7 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-const HOST = '127.0.0.1'; // MUST bind to localhost/127.0.0.1 for local testing, NOT 0.0.0.0
+const HOST = process.env.NODE_ENV === 'production' || process.env.RENDER ? '0.0.0.0' : '127.0.0.1';
 
 app.listen(PORT, HOST, () => {
   console.log(`Server running securely in ${process.env.NODE_ENV || 'development'} mode on http://${HOST}:${PORT}`);
