@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  db:
+    image: mongo:7.0-alpine
+    container_name: quiz-db
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - quiz-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: quiz-backend
+    restart: unless-stopped
+    ports:
+      - "5009:5009"
+    env_file:
+      - ./backend/.env
+    environment:
+      # Override host MongoDB connection with container network DNS name
+      - MONGO_URI=mongodb://db:27017/quiz-app
+      - NODE_ENV=production
+    depends_on:
+      - db
+    networks:
+      - quiz-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: quiz-frontend
+    restart: unless-stopped
+    ports:
+      - "5174:80"
+    depends_on:
+      - backend
+    networks:
+      - quiz-network
+
+volumes:
+  mongo_data:
+
+networks:
+  quiz-network:
+    driver: bridge
